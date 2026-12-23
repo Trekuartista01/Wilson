@@ -28,6 +28,10 @@ const nextConfig: NextConfig = {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
   images: {
+    // Serve image files as they are. Vercel's optimizer has a monthly quota on the Hobby plan;
+    // once it ran out, every photo failed with a 402. Files in public/images must therefore be
+    // web-sized already. Remove this line to turn the optimizer back on (e.g. on Vercel Pro).
+    unoptimized: true,
     // Only the public listing-photos bucket of this project, nothing else on that host.
     remotePatterns: [
       {
